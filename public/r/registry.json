@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme",
+  "homepage": "https://acme.com",
+  "items": [
+    {
+      "name": "multi-select",
+      "description": "A multi-select input that emulates the Shadcn Select component as closely as possible.",
+      "type": "registry:component",
+      "registryDependencies": ["popover", "command", "badge", "button"],
+      "files": [
+        {
+          "path": "src/registry/new-york/items/multi-select/components/multi-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-input",
+      "description": "A number input component that emulates the Shadcn Input component as closely as possible.",
+      "type": "registry:component",
+      "registryDependencies": ["input"],
+      "files": [
+        {
+          "path": "src/registry/new-york/items/number-input/component/number-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

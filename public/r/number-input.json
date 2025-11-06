@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-input",
+  "type": "registry:component",
+  "description": "A number input component that emulates the Shadcn Input component as closely as possible.",
+  "registryDependencies": [
+    "input"
+  ],
+  "files": [
+    {
+      "path": "src/registry/new-york/items/number-input/component/number-input.tsx",
+      "content": "import { Input } from \"@/components/ui/input\";\r\nimport { cn } from \"@/lib/utils\";\r\nimport { type ComponentProps } from \"react\";\r\n\r\nexport function NumberInput({\r\n  onChange,\r\n  value,\r\n  ...props\r\n}: Omit<ComponentProps<typeof Input>, \"type\" | \"onChange\" | \"value\"> & {\r\n  onChange: (value: number | null) => void;\r\n  value: undefined | null | number;\r\n}) {\r\n  return (\r\n    <Input\r\n      {...props}\r\n      onChange={(e) => {\r\n        const number = e.target.valueAsNumber;\r\n        onChange(isNaN(number) ? null : number);\r\n      }}\r\n      value={value ?? \"\"}\r\n      type=\"number\"\r\n    />\r\n  );\r\n}\r\n\r\nexport function InputGroupNumberInput({\r\n  className,\r\n  ...props\r\n}: React.ComponentProps<typeof NumberInput>) {\r\n  return (\r\n    <NumberInput\r\n      data-slot=\"input-group-control\"\r\n      className={cn(\r\n        \"flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent\",\r\n        className\r\n      )}\r\n      {...props}\r\n    />\r\n  );\r\n}\r\n",
+      "type": "registry:ui"
+    }
+  ]
+}
